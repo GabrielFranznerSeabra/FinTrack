@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTrack — Controle Financeiro</title>
+  <meta name="description" content="Dashboard FinTrack — resumo mensal de gastos e controle financeiro pessoal." />
+
+  <!-- Tailwind CDN (play mode) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-black min-h-[100dvh] flex bg-base text-1">
+  <!-- =================== SIDEBAR (desktop/tablet) =================== -->
+  <aside
+    class="hidden md:flex md:w-16 lg:w-64 shrink-0 flex-col bg-[var(--bg-sidebar)] border-r border-neutral-500 h-[100dvh] sticky top-0">
+    <!-- Logo -->
+    <div class="bg-neutral-800 px-4 lg:px-6 py-6 border-b border-neutral-500">
+      <h1 class="text-white hidden lg:block text-4xl font-extrabold tracking-tight">FinTrack</h1>
+      <p class="text-white hidden lg:block mt-1">Controle Financeiro</p>
+      <div class="lg:hidden flex justify-center">
+        <span class="text-white text-xl font-extrabold">F</span>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="bg-neutral-800 flex-1 px-2 lg:px-3 py-4 space-y-1">
+      <!-- Dashboard (ativo)-->
+      <a href="#"
+        class="flex items-center gap-3 px-3 lg:px-4 py-3 rounded-lg hover:bg-[#2d6e54] duration-300 hover:text-white hover:font-semibold">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"
+          class="text-white w-5 h-5 shrink-0">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+        </svg>
+        <span class="text-white hidden lg:inline">Dashboard</span>
+      </a>
+
+      <a href="#"
+        class="flex items-center gap-3 px-3 lg:px-4 py-3 rounded-lg hover:bg-[#2d6e54] duration-300 hover:text-white hover:font-semibold">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"
+          class="text-white w-5 h-5 shrink-0">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-white hidden lg:inline">Registrar Gasto</span>
+      </a>
+
+      <a href="#"
+        class="flex items-center gap-3 px-3 lg:px-4 py-3 rounded-lg hover:bg-[#2d6e54] duration-300 hover:text-white hover:font-semibold">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"
+          class="text-white w-5 h-5 shrink-0">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+        <span class="text-white hidden lg:inline">Meus Gastos</span>
+      </a>
+
+      <a href="#"
+        class="flex items-center gap-3 px-3 lg:px-4 py-3 rounded-lg hover:bg-[#2d6e54] duration-300 hover:text-white hover:font-semibold">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"
+          class="text-white w-5 h-5 shrink-0">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+        </svg>
+        <span class="text-white hidden lg:inline">Gráficos</span>
+      </a>
+
+      <a href="#"
+        class="flex items-center gap-3 px-3 lg:px-4 py-3 rounded-lg hover:bg-[#2d6e54] duration-300 hover:text-white hover:font-semibold">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"
+          class="text-white w-5 h-5 shrink-0">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 010 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 010-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span class="text-white hidden lg:inline">Configurações</span>
+      </a>
+    </nav>
+
+    <!-- Cartão do Usuario -->
+    <div class="bg-neutral-800 p-3 lg:p-4 border-t border-neutral-500">
+      <div class="flex items-center gap-3">
+          <a href="#" class="w-9 h-9 shrink-0 rounded-full bg-green-100 text-green-900 font-bold grid place-items-center text-sm">GS</a>
+        
+        <div class="hidden lg:block min-w-0">
+            <a href="#" class="text-white text-sm font-semibold truncate">Gabriel Seabra</a>
+            <a href="#" class="text-white text-xs text-text-2 truncate">gabriel@fiap.com</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =================== NAV INFERIOR MOBILE=================== -->
+  <nav
+    class="bg-neutral-800/85 md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-white flex justify-around py-4">
+
+    <a href="#"
+      class="text-white flex flex-col items-center gap-1 px-1 py-1 rounded-lg hover:bg-[#2d6e54] duration-300 hover:text-white hover:px-3 hover:py-3">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+        class="w-6 h-6">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+      </svg>
+    </a>
+
+    <a href="#"
+      class="text-white flex flex-col items-center gap-1 px-1 py-1 rounded-lg hover:bg-[#2d6e54] duration-300 hover:text-white hover:px-3 hover:py-3">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+        class="w-6 h-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+    </a>
+
+    <a href="#"
+      class="text-white flex flex-col items-center gap-1 px-1 py-1 rounded-lg hover:bg-[#2d6e54] duration-300 hover:text-white hover:px-3 hover:py-3">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+        class="w-6 h-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+      </svg>
+    </a>
+
+    <a href="#"
+      class="text-white flex flex-col items-center gap-1 px-1 py-1 rounded-lg hover:bg-[#2d6e54] duration-300 hover:text-white hover:px-3 hover:py-3">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+        class="w-6 h-6">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+      </svg>
+    </a>
+
+    <a href="#"
+      class="text-white flex flex-col items-center gap-1 px-1 py-1 rounded-lg hover:bg-[#2d6e54] duration-300 hover:text-white hover:px-3 hover:py-3">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+        class="w-6 h-6">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.094c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.27 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.398.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.205.108l-.737.527a1.125 1.125 0 01-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+    </a>
+
+  </nav>
+
+  <!-- =================== MAIN =================== -->
+  <main class="flex-1 h-[100dvh] overflow-y-auto">
+    <!-- Header -->
+    <section class="relative px-5 sm:px-8 lg:px-10 pt-8 pb-6 overflow-hidden">
+      <div
+        class="hero-illustration absolute top-0 right-0 w-1/2 md:w-2/5 h-full hidden sm:block pointer-events-none rounded-bl-3xl">
+      </div>
+
+      <div class="relative z-10 max-w-2xl">
+        <p class="text-neutral-600 text-xs font-bold tracking-[0.2em] uppercase">
+          Dashboard / Resumo Mensal
+        </p>
+        <h2 class="text-white mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">Olá, Gabriel</h2>
+        <p class="text-neutral-500 mt-1 text-2xs">Aqui está o resumo dos seus gastos</p>
+      </div>
+    </section>
+
+    <!-- Seletor mensal -->
+    <section class="px-5 sm:px-8 lg:px-10 pb-6">
+      <div class="month-scroll flex gap-2 overflow-x-auto">
+        <a href="indexJan.html"
+          class="text-white shrink-0 px-5 py-2 rounded-lg border border-white hover:bg-[#2d6e54] duration-300 hover:text-white hover:border-[#2d6e54]">Jan</a>
+        <a href="indexFev.html"
+          class="text-white shrink-0 px-5 py-2 rounded-lg border border-white hover:bg-[#2d6e54] duration-300 hover:text-white hover:border-[#2d6e54]">Fev</a>
+        <a href="indexMar.html"
+          class="text-white shrink-0 px-5 py-2 rounded-lg border border-white hover:bg-[#2d6e54] duration-300 hover:text-white hover:border-[#2d6e54]">Mar</a>
+        <a href="indexAbr.html" class="text-white shrink-0 px-5 py-2 rounded-lg border border-white hover:bg-[#2d6e54] duration-300 hover:text-white hover:border-[#2d6e54]">Abr</a>
+        <a href=""
+          class="bg-[#2d6e54] shrink-0 px-5 py-2 rounded-lg border border-[#2d6e54] text-white">Mai</a>
+        <a href="indexJunMain.html"
+          class="text-white shrink-0 px-5 py-2 rounded-lg border border-[#2d6e54] hover:bg-[#2d6e54] duration-300 hover:text-white hover:border-[#2d6e54]">Jun</a>
+      </div>
+    </section>
+
+    <!-- Cartões estaticos + Transações -->
+    <section class="px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-5">
+      <!-- 4 Cartões estaticos -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <!-- Cartão 1 -->
+        <article class="bg-neutral-800 border border-neutral-800 rounded-2xl p-5 flex flex-col">
+          <p class="text-neutral-400 text-lg leading-snug">Total gasto<br />em maio</p>
+          <p class="text-white mt-4 text-3xl font-bold tracking-tight">R$ 2.870</p>
+          <p class="mt-auto pt-6 text-sm text-red-500 font-semibold">-6%<br /><span
+              class="text-sm font-normal text-red-500">em relação a abril</span></p>
+        </article>
+
+        <!-- Cartão 2 -->
+        <article class="bg-neutral-800 border border-neutral-800 rounded-2xl p-5 flex flex-col">
+          <p class="text-neutral-400 text-lg leading-snug">Maior<br />categoria</p>
+          <p class="text-white mt-4 text-3xl font-bold tracking-tight leading-tight">Alimen<br />tação</p>
+          <p class="text-sm font-medium text-neutral-600 mt-auto pt-6">R$ 890 este mês</p>
+        </article>
+
+        <!--  Cartão 3 -->
+        <article class="bg-neutral-800 border border-neutral-800 rounded-2xl p-5 flex flex-col">
+          <p class="text-neutral-400 text-lg leading-snug">Registros<br />este mês</p>
+          <p class="text-white mt-4 text-3xl font-bold tracking-tight">24</p>
+          <p class="mt-auto pt-6 text-sm text-green-500 font-semibold">+2 em relação a abril</p>
+        </article>
+
+        <!-- Cartão 4 -->
+        <article class="bg-neutral-800 border border-neutral-800 rounded-2xl p-5 flex flex-col">
+          <p class="text-neutral-400 text-lg leading-snug">Meta<br />mensal</p>
+          <p class="text-white mt-4 text-3xl font-bold tracking-tight">R$ 3.000</p>
+          <p class="mt-auto pt-6 text-sm text-green-500 font-semibold">Dentro do orçamento</p>
+        </article>
+      </div>
+
+      <!-- Transações Recentes -->
+      <aside class="bg-neutral-800 border border-neutral-600 rounded-2xl p-5 lg:row-span-2">
+        <h3 class="text-white text-lg font-bold">Últimas transações</h3>
+        <p class="text-xs text-white mt-1">Registros recentes</p>
+
+        <ul class="mt-5 space-y-5">
+          <li class="grid grid-cols-[40px_minmax(0,1fr)_auto] gap-3 items-center">
+            <div
+              class="w-10 h-10 rounded-full bg-green-200 text-green-800 font-bold grid place-items-center shrink-0">
+              A</div>
+            <div class="min-w-0">
+              <p class="text-sm text-white font-semibold truncate">Supermercado Rede</p>
+              <p class="text-xs text-white truncate">11 mai 2026 · Alimentação</p>
+            </div>
+            <span class="text-sm font-semibold text-red-500">-R$210,50</span>
+          </li>
+
+          <li class="grid grid-cols-[40px_minmax(0,1fr)_auto] gap-3 items-center">
+            <div class="w-10 h-10 rounded-full bg-blue-500/15 text-blue-400 font-bold grid place-items-center shrink-0">
+              T</div>
+            <div class="min-w-0">
+              <p class="text-sm text-white font-semibold truncate">Uber</p>
+              <p class="text-xs text-white truncate">10 mai 2026 · Transporte</p>
+            </div>
+            <span class="text-sm font-semibold text-red-500">-R$45,00</span>
+          </li>
+
+          <li class="grid grid-cols-[40px_minmax(0,1fr)_auto] gap-3 items-center">
+            <div
+              class="w-10 h-10 rounded-full bg-orange-500/15 text-orange-400 font-bold grid place-items-center shrink-0">
+              L</div>
+            <div class="min-w-0">
+              <p class="text-sm text-white  font-semibold truncate">Cinema Cinemark</p>
+              <p class="text-xs text-white truncate">07 mai 2026 · Lazer</p>
+            </div>
+            <span class="text-sm font-semibold text-red-500">-R$58,00</span>
+          </li>
+
+          <li class="grid grid-cols-[40px_minmax(0,1fr)_auto] gap-3 items-center">
+            <div
+              class="w-10 h-10 rounded-full bg-purple-100 text-purple-800 font-bold grid place-items-center shrink-0">
+              S</div>
+            <div class="min-w-0">
+              <p class="text-sm text-white font-semibold truncate">Salário</p>
+              <p class="text-xs text-white truncate">03 mai 2026 · Receita</p>
+            </div>
+            <span class="text-sm font-semibold text-green-500">+R$4.350,00</span>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Linha Inferior: Gráfico + Categoria -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-1 pb-8">
+        <!-- Gráfico Barra Semanal -->
+        <article class="bg-neutral-800 border border-neutral-600 rounded-2xl p-5">
+          <h3 class="text-white text-lg font-bold">Gastos por semana</h3>
+          <p class="text-neutral-500 text-sm font-semibold mt-1">Evolução semanal em maio</p>
+
+          <div class="mt-8 h-48 flex items-end justify-around gap-4 border-b border-gray-400 pb-1">
+            <div class="bar h-[88%] rounded-t-md bg-[#2d6e54]">
+              <span class="text-white bar-label">R$1200</span>
+            </div>
+            <div class="bar h-[100%] rounded-t-md bg-[#2d6e54]">
+              <span class="text-white bar-label">R$1370</span>
+            </div>
+            <div class="bar h-[22%] rounded-t-md bg-[#2d6e54]">
+              <span class="text-white bar-label">R$300</span>
+            </div>
+          </div>
+          <div class="flex justify-around mt-2 text-xs text-white">
+            <span>S1</span><span>S2</span><span>S3</span>
+          </div>
+
+          
+        </article>
+
+        <!-- Divisão por Categoria -->
+        <article class="bg-neutral-800 border border-neutral-600 rounded-2xl p-5">
+          <h3 class="text-white text-lg font-bold">Por categoria</h3>
+          <p class="text-neutral-500 text-sm font-semibold mt-1">Distribuição em maio</p>
+
+          <ul class="mt-6 space-y-4">
+            <li class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#2d6e54] shrink-0"></span>
+              <span class="text-white flex-1 text-sm">Alimentação</span>
+              <span class="text-white text-sm">R$ 890</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0"></span>
+              <span class="text-white flex-1 text-sm">Transporte</span>
+              <span class="text-white text-sm">R$ 540</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-orange-400 shrink-0"></span>
+              <span class="text-white flex-1 text-sm">Lazer</span>
+              <span class="text-white text-sm">R$ 380</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-500 shrink-0"></span>
+              <span class="text-white flex-1 text-sm">Saúde</span>
+              <span class="text-white text-sm">R$ 460</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-gray-500 shrink-0"></span>
+              <span class="text-white flex-1 text-sm">Outros</span>
+              <span class="text-white text-sm">R$ 600</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>
